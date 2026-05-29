@@ -1,0 +1,38 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  color: #e8ecff;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1100px 700px at 78% 8%, #4f7dff29, transparent 60%),
+      radial-gradient(900px 600px at 12% 88%, #a855f721, transparent 60%),
+      radial-gradient(700px 500px at 50% 50%, #22d3ee0f, transparent 70%),
+      #05060d;
+  }
+}
+
+main > section {
+  min-height: 90dvh;
+}
