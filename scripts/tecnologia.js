@@ -18,7 +18,7 @@ function atualizarImagem(index) {
   });
 
   etapas[index].classList.add("ativo");
-  imagem.src = `/assets/images/etapas/${index}.png`;
+  imagem.src = `./assets/images/etapas/${index}.png`;
   etapaAtual = index;
 }
 
