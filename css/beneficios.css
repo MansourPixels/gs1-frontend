@@ -1,0 +1,35 @@
+section#beneficios {
+    .grid-beneficios {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+  
+      .card {
+        span {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+  
+          width: 2.25rem;
+          height: 2.25rem;
+          margin-bottom: 1.25rem;
+          border-radius: 999px;
+  
+          background: #22d3ee0f;
+          border: 1px solid #22d3ee66;
+          color: var(--primary);
+  
+          font-family: var(--font-serif);
+          font-weight: 700;
+        }
+  
+        p {
+          margin-top: 0.5rem;
+  
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+  
