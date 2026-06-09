@@ -1,12 +1,12 @@
-# Vaultum · Segurança Quântica via Satélite
+# Valtum · Segurança Quântica via Satélite
 
-Landing page interativa apresentando a solução **Vaultum** — uma proposta de infraestrutura de comunicação baseada em **distribuição quântica de chaves (QKD)** via satélite para bancos, governos e instituições críticas. O projeto foi desenvolvido para a **Global Solution Space Connect da FIAP**.
+Landing page interativa apresentando a solução **Valtum** — uma proposta de infraestrutura de comunicação baseada em **distribuição quântica de chaves (QKD)** via satélite para bancos, governos e instituições críticas. O projeto foi desenvolvido para a **Global Solution Space Connect da FIAP**.
 
 ---
 
 ## Sobre o projeto
 
-Computadores quânticos ameaçam algoritmos clássicos como RSA e ECC (Algoritmo de Shor). Dados capturados hoje podem ser descriptografados no futuro — o risco conhecido como *harvest now, decrypt later*. A Vaultum propõe uma camada de confiança física: satélites em órbita baixa (LEO) transmitem fótons quânticos para estações terrestres, permitindo detectar qualquer tentativa de espionagem na troca de chaves criptográficas.
+Computadores quânticos ameaçam algoritmos clássicos como RSA e ECC (Algoritmo de Shor). Dados capturados hoje podem ser descriptografados no futuro — o risco conhecido como _harvest now, decrypt later_. A Valtum propõe uma camada de confiança física: satélites em órbita baixa (LEO) transmitem fótons quânticos para estações terrestres, permitindo detectar qualquer tentativa de espionagem na troca de chaves criptográficas.
 
 O site explica o problema, a tecnologia, os objetivos, o público-alvo, os benefícios e a aplicação prática da solução, com recursos visuais e interativos para tornar o conteúdo técnico acessível.
 
@@ -16,16 +16,16 @@ O site explica o problema, a tecnologia, os objetivos, o público-alvo, os benef
 
 ### Seções de conteúdo
 
-| Seção | Descrição |
-|---|---|
-| **Hero** | Apresentação da solução com CTAs para explorar o conteúdo e assistir ao vídeo pitch |
-| **O Problema** | Cards sobre riscos quânticos (RSA/ECC, liquidação financeira, comunicações diplomáticas, identidade digital) |
-| **Tecnologia** | Passo a passo interativo das 4 etapas da QKD, com ilustrações que trocam conforme a seleção |
-| **Objetivos** | Metas da solução para preparar instituições críticas para a era pós-quântica |
-| **Público-alvo** | Perfil das organizações atendidas (bancos centrais, bolsas, governos, infraestrutura crítica) |
-| **Benefícios** | Vantagens da abordagem híbrida QKD + PQC + HSM |
-| **Aplicação** | Linha do tempo do fluxo operacional, da janela orbital ao sistema bancário |
-| **Quiz** | 10 perguntas sobre segurança quântica, com feedback imediato e resultado personalizado |
+| Seção            | Descrição                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Hero**         | Apresentação da solução com CTAs para explorar o conteúdo e assistir ao vídeo pitch                          |
+| **O Problema**   | Cards sobre riscos quânticos (RSA/ECC, liquidação financeira, comunicações diplomáticas, identidade digital) |
+| **Tecnologia**   | Passo a passo interativo das 4 etapas da QKD, com ilustrações que trocam conforme a seleção                  |
+| **Objetivos**    | Metas da solução para preparar instituições críticas para a era pós-quântica                                 |
+| **Público-alvo** | Perfil das organizações atendidas (bancos centrais, bolsas, governos, infraestrutura crítica)                |
+| **Benefícios**   | Vantagens da abordagem híbrida QKD + PQC + HSM                                                               |
+| **Aplicação**    | Linha do tempo do fluxo operacional, da janela orbital ao sistema bancário                                   |
+| **Quiz**         | 10 perguntas sobre segurança quântica, com feedback imediato e resultado personalizado                       |
 
 ### Recursos interativos
 
@@ -47,23 +47,23 @@ Quatro imagens geradas para as etapas da tecnologia QKD, armazenadas em `assets/
 
 ### Frontend
 
-| Biblioteca / recurso | Uso no projeto |
-|---|---|
-| **HTML5, CSS3 e JavaScript** | Estrutura, estilos modulares por seção e lógica interativa |
-| **Three.js** (local em `assets/libs/threejs/`) | Renderização 3D dos modelos GLB (satélite e Terra) |
-| **Starfield** (`assets/libs/starfield.js`) | Animação de fundo estrelado com origem vinculada ao scroll |
-| **Font Awesome** (Kit CDN) | Ícones das seções, header e componentes |
-| **Google Fonts** — Inter e Space Grotesk | Tipografia do site |
+| Biblioteca / recurso                           | Uso no projeto                                             |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| **HTML5, CSS3 e JavaScript**                   | Estrutura, estilos modulares por seção e lógica interativa |
+| **Three.js** (local em `assets/libs/threejs/`) | Renderização 3D dos modelos GLB (satélite e Terra)         |
+| **Starfield** (`assets/libs/starfield.js`)     | Animação de fundo estrelado com origem vinculada ao scroll |
+| **Font Awesome** (Kit CDN)                     | Ícones das seções, header e componentes                    |
+| **Google Fonts** — Inter e Space Grotesk       | Tipografia do site                                         |
 
 ### Modelos 3D
 
 Os modelos foram baixados do [Sketchfab](https://sketchfab.com/) e exportados no formato GLB para uso com Three.js.
 
-| Arquivo | Descrição |
-|---|---|
-| `assets/3d/satellite.glb` | Satélite exibido na seção hero com rotação por scroll |
-| `assets/3d/earth.glb` | Globo terrestre (tema escuro e Drácula) |
-| `assets/3d/earth-light.glb` | Variante do globo para o tema claro |
+| Arquivo                     | Descrição                                             |
+| --------------------------- | ----------------------------------------------------- |
+| `assets/3d/satellite.glb`   | Satélite exibido na seção hero com rotação por scroll |
+| `assets/3d/earth.glb`       | Globo terrestre (tema escuro e Drácula)               |
+| `assets/3d/earth-light.glb` | Variante do globo para o tema claro                   |
 
 ### Arquitetura de estilos
 
@@ -73,14 +73,14 @@ Os modelos foram baixados do [Sketchfab](https://sketchfab.com/) e exportados no
 
 ### Scripts
 
-| Arquivo | Responsabilidade |
-|---|---|
-| `scripts/script.js` | Starfield, modal de vídeo pitch e utilitários gerais |
-| `scripts/satelite.js` | Cena Three.js do satélite com rotação por scroll |
+| Arquivo                   | Responsabilidade                                                             |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| `scripts/script.js`       | Starfield, modal de vídeo pitch e utilitários gerais                         |
+| `scripts/satelite.js`     | Cena Three.js do satélite com rotação por scroll                             |
 | `scripts/publico-alvo.js` | Cena Three.js da Terra com interação por ponteiro e troca de modelo por tema |
-| `scripts/tema.js` | Seletor de temas, persistência e evento `mudatema` |
-| `scripts/tecnologia.js` | Troca de etapas e imagens na seção Tecnologia |
-| `scripts/quiz.js` | Lógica completa do quiz interativo |
+| `scripts/tema.js`         | Seletor de temas, persistência e evento `mudatema`                           |
+| `scripts/tecnologia.js`   | Troca de etapas e imagens na seção Tecnologia                                |
+| `scripts/quiz.js`         | Lógica completa do quiz interativo                                           |
 
 ---
 
@@ -150,4 +150,4 @@ O desenvolvimento contou com apoio de ferramentas de IA para rascunhos de conte�
 
 Projeto acadêmico desenvolvido para a **Global Solution Space Connect da FIAP** - 1º ano - Turma ESPW.
 
-© 2026 · Vaultum
+© 2026 · Valtum
