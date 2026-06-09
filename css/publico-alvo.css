@@ -1,0 +1,77 @@
+section#publico {
+  .publico-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .publico-terra {
+    position: relative;
+    min-height: 28rem;
+    cursor: grab;
+    touch-action: none;
+
+    &.arrastando {
+      cursor: grabbing;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: scale(1.3);
+      margin-left: -8rem;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 10%;
+      z-index: -1;
+      background: radial-gradient(circle, #22d3ee5b 0%, rgba(0, 0, 0, 0) 65%);
+      pointer-events: none;
+    }
+  }
+
+  .lista-publico {
+    display: grid;
+    gap: 1rem;
+
+    margin-top: 2rem;
+
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+
+      padding: 1.25rem;
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+
+        color: var(--primary);
+      }
+
+      p {
+        margin-top: 0.35rem;
+
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 896px) {
+  section#publico {
+    .publico-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .publico-terra {
+      min-height: 20rem;
+      order: -1;
+    }
+  }
+}
