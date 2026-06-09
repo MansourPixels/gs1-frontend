@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vaultum · Segurança Quântica via Satélite</title>
 
+    <script>
+      (function () {
+        const temas = ["claro", "escuro", "dracula"];
+        const stored = localStorage.getItem("vaultum-tema");
+        const tema = temas.includes(stored) ? stored : "escuro";
+        document.documentElement.setAttribute("data-tema", tema);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./css/temas.css" />
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/hero.css" />
     <link rel="stylesheet" href="./css/problema.css" />
@@ -37,6 +47,7 @@
       }
     </script>
 
+    <script src="./scripts/tema.js" defer></script>
     <script src="./scripts/script.js" defer></script>
     <script src="./scripts/tecnologia.js" defer></script>
     <script type="module" src="./scripts/satelite.js" defer></script>
@@ -48,19 +59,46 @@
       <a href="#hero">
         <img src="./assets/images/logo.png" alt="Vaultum" />
       </a>
-      <button class="menu-toggle">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <nav>
-        <a href="#hero">Início</a>
-        <a href="#problema">Problema</a>
-        <a href="#tecnologia">Tecnologia</a>
-        <a href="#objetivos">Objetivos</a>
-        <a href="#publico">Público-alvo</a>
-        <a href="#beneficios">Benefícios</a>
-        <a href="#aplicacao">Aplicação</a>
-        <a href="#quiz" class="nav-cta">Quiz</a>
-      </nav>
+      <div class="header-direita">
+        <nav>
+          <a href="#hero">Início</a>
+          <a href="#problema">Problema</a>
+          <a href="#tecnologia">Tecnologia</a>
+          <a href="#objetivos">Objetivos</a>
+          <a href="#publico">Público-alvo</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#aplicacao">Aplicação</a>
+        </nav>
+        <div class="tema-seletor" role="group" aria-label="Escolher tema">
+          <button
+            type="button"
+            class="tema-opcao"
+            data-novotema="claro"
+            title="Tema claro"
+          >
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <button
+            type="button"
+            class="tema-opcao"
+            data-novotema="escuro"
+            title="Tema escuro"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button
+            type="button"
+            class="tema-opcao"
+            data-novotema="dracula"
+            title="Tema Dracula"
+          >
+            <i class="fa-solid fa-ghost"></i>
+          </button>
+        </div>
+        <button type="button" class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </header>
     <main class="campo-estrelas">
       <section id="hero">
@@ -490,6 +528,10 @@
         Connect da FIAP
       </span>
     </footer>
+
+    <a href="#quiz" class="fab-quiz" aria-label="Ir para o quiz" title="Quiz">
+      <i class="fa-solid fa-clipboard-question"></i>
+    </a>
 
     <div id="modal-video-pitch" class="modal-video" hidden>
       <div class="background btn-fechar"></div>
