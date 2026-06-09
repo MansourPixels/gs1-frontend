@@ -136,6 +136,18 @@ A base dos modelos 3D (`satellite.glb`, `earth.glb`, `earth-light.glb`) foi cons
 
 ---
 
+## 5. Navegação e indicadores de seção ativa
+
+### Interação 5.1 — Indicador da seção visível no header
+
+| Campo                      | Descrição                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Solicitação**            | Adicionar um informativo nos links do header que indique qual seção o usuário está visualizando na tela, atualizando conforme o scroll da página.                                                                                                                                                                                                                                                                                                                           |
+| **Retorno da IA**          | Scroll spy em `scripts/script.js` (`iniciarIndicadorSecaoNav`) que monitora a posição das seções e marca o link correspondente com a classe `ativo`; estilos em `css/styles.css` com destaque de cor (`--text-title`) e barra inferior em gradiente (`--primary` → `--secondary`); mapeamento de seções sem link no menu (`#satelite` → Início, `#quiz` → Aplicação). |
+| **Alterações / rejeições** | **Aceito:** lógica de scroll spy e estilo visual do indicador. |
+
+---
+
 ## Resumo
 
 | Área         | Ferramenta principal                | Resultado no projeto                                                        |
@@ -144,6 +156,7 @@ A base dos modelos 3D (`satellite.glb`, `earth.glb`, `earth-light.glb`) foi cons
 | Imagens      | Gerador de imagem                   | 4 ilustrações em `assets/images/etapas/`, editadas manualmente              |
 | Modelos 3D   | Cursor + tutoriais YouTube/Three.js | Satélite com scroll, Terra interativa, troca de GLB por tema                |
 | Temas        | Cursor                              | Seletor com 3 opções visíveis, FAB do quiz, persistência via `localStorage` |
+| Navegação    | Cursor                              | Indicador de seção ativa no header com scroll spy e destaque visual         |
 | Nomenclatura | Cursor                              | HTML/CSS/JS padronizados em português; `satelite.js` traduzido              |
 
 A IA acelerou rascunhos e implementação, mas **decisões de produto, revisão editorial, curadoria visual e validação técnica** permaneceram sob responsabilidade do grupo.
