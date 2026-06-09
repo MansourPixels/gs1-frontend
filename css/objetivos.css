@@ -24,3 +24,10 @@ section#objetivos {
     }
   }
   
+@media (max-width: 896px) {
+  section#objetivos {
+    .grid-recursos {
+      grid-template-columns: 1fr;
+    }
+  }
+}

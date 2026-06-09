@@ -1,35 +1,50 @@
 section#beneficios {
-    .grid-beneficios {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 2rem;
-  
-      .card {
-        span {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-  
-          width: 2.25rem;
-          height: 2.25rem;
-          margin-bottom: 1.25rem;
-          border-radius: 999px;
-  
-          background: var(--badge-background);
-          border: 1px solid var(--focus-border);
-          color: var(--primary);
-  
-          font-family: var(--font-serif);
-          font-weight: 700;
-        }
-  
-        p {
-          margin-top: 0.5rem;
-  
-          font-size: 0.875rem;
-        }
+  .grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+
+    .card {
+      span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-bottom: 1.25rem;
+        border-radius: 999px;
+
+        background: var(--badge-background);
+        border: 1px solid var(--focus-border);
+        color: var(--primary);
+
+        font-family: var(--font-serif);
+        font-weight: 700;
+      }
+
+      p {
+        margin-top: 0.5rem;
+
+        font-size: 0.875rem;
       }
     }
   }
-  
+}
+
+@media (max-width: 896px) {
+  section#beneficios {
+    .grid-beneficios {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  section#beneficios {
+    .grid-beneficios {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -43,7 +43,7 @@ main > section {
   padding-top: 5rem;
 }
 
-main > .fundo {
+main > .background {
   position: fixed;
   inset: 0;
   width: 100dvw;
@@ -92,8 +92,6 @@ main > .fundo {
 body > header,
 body > footer {
   z-index: 10;
-  background: var(--navigation-background);
-  backdrop-filter: blur(14px);
 
   width: 100%;
   min-height: 5rem;
@@ -108,7 +106,20 @@ body > header {
   align-items: center;
 
   padding: 0 4rem;
-  border-bottom: 1px solid var(--border);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5rem;
+    z-index: -1;
+
+    background: var(--navigation-background);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
 
   img {
     height: 2rem;
@@ -180,6 +191,8 @@ body > header {
 }
 
 body > footer {
+  background: var(--navigation-background);
+  backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
 
   padding: 4rem;
