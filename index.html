@@ -7,6 +7,9 @@
 
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/problema.css" />
+    <link rel="stylesheet" href="./css/tecnologia.css" />
+    <link rel="stylesheet" href="./css/objetivos.css" />
     <link rel="stylesheet" href="./css/publico-alvo.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,8 +34,9 @@
       }
     </script>
 
-    <script type="module" src="./scripts/satelite.js" defer></script>
     <script src="./scripts/script.js" defer></script>
+    <script src="./scripts/tecnologia.js" defer></script>
+    <script type="module" src="./scripts/satelite.js" defer></script>
     <script type="module" src="./scripts/publico-alvo.js" defer></script>
   </head>
   <body>
@@ -82,13 +86,163 @@
       </section>
       <section id="satelite" class="campo-estrelas-origem"></section>
       <section id="problema">
-        <h2>Problema</h2>
+        <div class="conteudo">
+          <h2>01. O Problema</h2>
+          <h3>A criptografia atual tem uma data de validade</h3>
+          <p>
+            Bancos, governos e bolsas trocam dados sigilosos usando RSA,
+            Diffie-Hellman e curvas elípticas. Todos são vulneráveis ao
+            Algoritmo de Shor — que um computador quântico suficientemente
+            poderoso pode executar. O risco não é apenas futuro: dados podem ser
+            capturados hoje e descriptografados amanhã.
+          </p>
+
+          <div class="grid-cartoes">
+            <div class="card">
+              <header>
+                <i class="fa-solid fa-key"></i>
+                <span>Risco crítico</span>
+              </header>
+              <h4>Chaves RSA/ECC e certificados</h4>
+              <p>
+                Shor pode quebrar a base matemática de fatoração e logaritmo
+                discreto, comprometendo TLS, VPNs, assinatura digital e a
+                confiança entre sistemas.
+              </p>
+            </div>
+            <div class="card">
+              <header>
+                <i class="fa-brands fa-cash-app"></i>
+                <span>Risco sistêmico</span>
+              </header>
+              <h4>Liquidação e compensação financeira</h4>
+              <p>
+                Mensagens capturadas podem revelar ordens, posições e
+                estratégias — risco sistêmico para o Banco Central, clearing
+                houses e bolsas.
+              </p>
+            </div>
+            <div class="card">
+              <header>
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Risco estratégico</span>
+              </header>
+              <h4>Comunicações diplomáticas e defesa</h4>
+              <p>
+                Dados sigilosos mantêm valor por décadas. A exposição compromete
+                segredos de Estado, negociações, inteligência e infraestrutura
+                crítica.
+              </p>
+            </div>
+            <div class="card">
+              <header>
+                <i class="fa-solid fa-address-card"></i>
+                <span>Risco institucional</span>
+              </header>
+              <h4>Identidade digital e bases públicas</h4>
+              <p>
+                Assinaturas e credenciais antigas podem perder confiabilidade,
+                abrindo espaço para fraudes e questionamento de documentos.
+              </p>
+            </div>
+          </div>
+
+          <img src="" alt="" />
+        </div>
       </section>
       <section id="tecnologia">
-        <h2>Tecnologia</h2>
+        <div class="conteudo">
+          <h2>02. Tecnologia</h2>
+          <h3>Como a física substitui a matemática vulnerável</h3>
+          <p>
+            O satélite não substitui a rede bancária: ele cria uma camada de
+            confiança para trocar chaves criptográficas com detecção física de
+            espionagem. Em vez de depender apenas de matemática vulnerável a
+            Shor, usamos propriedades físicas dos fótons.
+          </p>
+
+          <div class="grid-explicacao">
+            <div class="etapas">
+              <button class="etapa ativo">
+                <h4>01. Emissão de Fótons</h4>
+                <p>
+                  O satélite em órbita baixa (LEO) transmite fótons preparados
+                  em estados quânticos para estações ópticas em solo, gerando
+                  material bruto para chaves criptográficas.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>02. Detecção de Espionagem</h4>
+                <p>
+                  Qualquer tentativa de interceptação altera os estados
+                  quânticos dos fótons, elevando a taxa de erro. Se o limite for
+                  ultrapassado, a chave é descartada automaticamente.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>03. Pós-processamento Quântico</h4>
+                <p>
+                  Correção de erros e amplificação de privacidade eliminam
+                  qualquer informação potencialmente vazada, produzindo uma
+                  chave secreta compartilhada de alta integridade.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>04. Camada Híbrida PQC + HSM</h4>
+                <p>
+                  Criptografia pós-quântica (NIST FIPS 203/204/205) protege
+                  autenticação e fallback. HSMs gerenciam e rotacionam chaves
+                  mestras com segurança física.
+                </p>
+              </button>
+            </div>
+            <img
+              src="/assets/images/etapas/0.png"
+              alt="Representação ABC"
+              id="imagem-tecnologia"
+            />
+          </div>
+        </div>
       </section>
       <section id="objetivos">
-        <h2>Objetivos</h2>
+        <div class="conteudo">
+          <h2>03. Objetivos</h2>
+          <h3>Preparar instituições críticas para a era pós-quântica</h3>
+          <p>
+            A Vaultum protege a troca de chaves antes que computadores quânticos
+            tornem RSA e ECC inseguros.
+          </p>
+          <p>
+            A solução prioriza links de alto valor, com adoção gradual,
+            governança e integração aos sistemas atuais.
+          </p>
+
+          <div class="grid-recursos">
+            <article class="card">
+              <i class="fa-solid fa-shield-halved"></i>
+              <h4>Reduzir risco quântico</h4>
+              <p>
+                Evitar captura hoje e descriptografia futura de dados sigilosos.
+              </p>
+            </article>
+            <article class="card">
+              <i class="fa-solid fa-satellite-dish"></i>
+              <h4>Proteger links críticos</h4>
+              <p>
+                Usar satélites QKD onde fibra óptica e distância limitam a
+                segurança.
+              </p>
+            </article>
+            <article class="card">
+              <i class="fa-solid fa-key"></i>
+              <h4>Governar chaves</h4>
+              <p>
+                Rotacionar chaves em HSMs com rastreabilidade, auditoria e
+                controle.
+              </p>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section id="publico">
