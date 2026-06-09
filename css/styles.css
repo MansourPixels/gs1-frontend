@@ -4,16 +4,21 @@
   --font-sans: "Inter", sans-serif;
   --font-serif: "Space Grotesk", serif;
 
+  --background: #05060d;
+  --card-background: #101426b8;
   --border: #788cdc29;
   --primary: #22d3ee;
-  --text: #e8ecff;
-  --text-muted: #6b739a;
+  --secondary: #4f7dff;
+  --tertiary: #a855f7;
+  --text-title: #e8ecff;
+  --text-body: #6b739a;
   --text-nav: #9aa3c7;
 
   --body-background:
     radial-gradient(1100px 700px at 78% 8%, #4f7dff29, transparent 60%),
     radial-gradient(900px 600px at 12% 88%, #a855f721, transparent 60%),
-    radial-gradient(700px 500px at 50% 50%, #22d3ee0f, transparent 70%), #05060d;
+    radial-gradient(700px 500px at 50% 50%, #22d3ee0f, transparent 70%),
+    transparent;
   --navigation-background: linear-gradient(180deg, #05060dd9, #05060d33);
 }
 
@@ -26,41 +31,84 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
 html,
 body {
   height: 100%;
   width: 100%;
-  color: var(--text);
+  color: var(--text-body);
 }
 
 body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
 
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background: var(--body-background);
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-title);
+  font-family: var(--font-serif);
 }
 
 main > section {
-  min-height: calc(90dvh - 5rem);
   padding-top: 5rem;
 }
 
-.content {
+main > .fundo {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  pointer-events: none;
+
+  background: var(--body-background);
+}
+
+.conteudo {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 1rem;
+
+  color: var(--text-nav);
+
+  h2 {
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  h3 {
+    margin: 0.75rem 0;
+    font-size: 2rem;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+  }
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 14px;
+
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
 
 body > header,
 body > footer {
+  z-index: 10;
   background: var(--navigation-background);
   backdrop-filter: blur(14px);
 
@@ -78,6 +126,10 @@ body > header {
 
   padding: 0 4rem;
   border-bottom: 1px solid var(--border);
+
+  img {
+    height: 2rem;
+  }
 
   nav {
     display: flex;
@@ -99,7 +151,7 @@ body > header {
         border: 1px solid #78a0ff59;
         border-radius: 999px;
 
-        color: var(--text);
+        color: var(--text-title);
         background: #4f7dff1f;
 
         transition: background-color 0.2s ease-in-out;
@@ -144,7 +196,7 @@ body > footer {
   padding: 4rem;
   padding-bottom: 2rem;
 
-  .brand {
+  .marca {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -154,9 +206,13 @@ body > footer {
     color: var(--text-nav);
 
     margin-bottom: 2rem;
+
+    img {
+      height: 3rem;
+    }
   }
 
-  .content {
+  .conteudo {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -171,7 +227,6 @@ body > footer {
 
       color: var(--text-muted);
 
-      font-family: var(--font-serif);
       text-transform: uppercase;
       letter-spacing: 3px;
       font-size: 0.875rem;
@@ -180,6 +235,7 @@ body > footer {
     ul {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 1rem;
     }
 
@@ -192,11 +248,18 @@ body > footer {
       padding: 1.5rem;
 
       background: #101426b8;
+      color: var(--text-title);
       border: 1px solid var(--border);
       border-radius: 14px;
       min-width: 11rem;
 
       transition: all 0.2s ease-in-out;
+
+      img {
+        height: 3rem;
+
+        border-radius: 999px;
+      }
 
       strong {
         font-weight: 500;
@@ -222,7 +285,7 @@ body > footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 896px) {
   body > header {
     padding: 0 1rem;
 
@@ -263,10 +326,5 @@ body > footer {
 
   body > footer {
     padding: 2rem 1rem;
-
-    .content ul {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
   }
 }

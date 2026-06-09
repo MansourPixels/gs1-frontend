@@ -1,3 +1,230 @@
-#hero {
-  height: calc(100dvh - 5rem);
+body {
+  overflow-x: hidden;
+}
+
+section#hero {
+  position: relative;
+  z-index: 5;
+  min-height: auto;
+
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+
+    padding: 4rem 1rem;
+
+    text-align: center;
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      text-wrap: balance;
+
+      span {
+        background: linear-gradient(
+          100deg,
+          var(--primary),
+          var(--secondary) 45%,
+          var(--tertiary)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    p {
+      max-width: 44rem;
+
+      color: var(--text-nav);
+
+      font-size: 1rem;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .acoes-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .cta-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      padding: 1rem 2rem;
+      border-radius: 999px;
+
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    .cta-hero-primario {
+      border: none;
+      color: var(--background);
+      background: linear-gradient(100deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 30px rgba(79, 125, 255, 0.35);
+    }
+
+    .cta-hero-secundario {
+      border: 1px solid var(--border);
+      color: var(--text-title);
+      background: #ffffff18;
+      backdrop-filter: blur(8px);
+    }
+  }
+}
+
+section#satelite {
+  position: relative;
+  margin-top: -10rem;
+  padding-top: 0;
+  min-height: calc(90dvh - 5rem);
+
+  pointer-events: none;
+
+  canvas {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    width: 100%;
+    height: 120%;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(circle, #22d3ee5b 0%, rgba(0, 0, 0, 0) 35%);
+    transform: scaleX(1.2);
+  }
+}
+
+.modal-video {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .background {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(5, 6, 13, 0.55);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+
+    transition: opacity 0.35s ease;
+  }
+
+  .modal-conteudo {
+    position: relative;
+    z-index: 1;
+
+    width: min(56rem, calc(100% - 2rem));
+    overflow: hidden;
+    border-radius: 1rem;
+
+    border: 1px solid var(--border);
+    background: var(--card-background);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  }
+
+  .fechar {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+
+    border: 1px solid var(--border);
+    background: rgba(5, 6, 13, 0.75);
+    color: var(--text-title);
+
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  .embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  }
+
+  &.aberto {
+    .background {
+      opacity: 1;
+    }
+
+    .modal-conteudo {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+@media (max-width: 896px) {
+  section#hero .conteudo h1 {
+    font-size: 2.75rem;
+  }
 }
