@@ -45,7 +45,7 @@ section#problema {
           padding: 0.25rem 0.75rem;
           border-radius: 999px;
 
-          background: #22d3ee0f;
+          background: var(--badge-background);
           border: 1px solid var(--primary);
           color: var(--primary);
 

@@ -1,7 +1,11 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 
-const MODEL_URL = "./assets/3d/earth.glb";
+const MODEL_URLS = {
+  claro: "./assets/3d/earth-light.glb",
+  escuro: "./assets/3d/earth.glb",
+  dracula: "./assets/3d/earth.glb",
+};
 
 const container = document.getElementById("terra");
 
@@ -11,6 +15,36 @@ if (container) {
       width: container.clientWidth || 1,
       height: container.clientHeight || 1,
     };
+  }
+
+  function getModelUrl(tema) {
+    return MODEL_URLS[tema] || MODEL_URLS.escuro;
+  }
+
+  function disposeModel(model) {
+    model.traverse((child) => {
+      if (!child.isMesh) return;
+
+      child.geometry?.dispose();
+
+      const materials = Array.isArray(child.material)
+        ? child.material
+        : [child.material];
+
+      materials.forEach((material) => material?.dispose());
+    });
+  }
+
+  function normalizeModel(model) {
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    model.position.sub(center);
+
+    const maxAxis = Math.max(size.x, size.y, size.z) || 1;
+    const scale = document.documentElement.dataset.tema === "claro" ? 3.4 : 4;
+    model.scale.setScalar(scale / maxAxis);
   }
 
   const scene = new THREE.Scene();
@@ -44,33 +78,55 @@ if (container) {
   scene.add(terra);
 
   let modelReady = false;
+  let modeloAtual = null;
   let rotacaoY = 0;
   let rotacaoX = 0;
   let arrastando = false;
   let ponteiroAnterior = { x: 0, y: 0 };
 
   const loader = new GLTFLoader();
-  loader.load(
-    MODEL_URL,
-    (gltf) => {
-      const model = gltf.scene;
 
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
+  function loadModel(tema) {
+    const url = getModelUrl(tema);
 
-      model.position.sub(center);
+    if (modeloAtual) {
+      terra.remove(modeloAtual);
+      disposeModel(modeloAtual);
+      modeloAtual = null;
+      modelReady = false;
+    }
 
-      const maxAxis = Math.max(size.x, size.y, size.z) || 1;
-      model.scale.setScalar(5 / maxAxis);
+    loader.load(
+      url,
+      (gltf) => {
+        const model = gltf.scene;
+        normalizeModel(model);
 
-      terra.add(model);
-      modelReady = true;
-    },
-    undefined,
-    (error) => {
-      console.error("Erro ao carregar a Terra:", error);
-    },
+        terra.add(model);
+        modeloAtual = model;
+        modelReady = true;
+      },
+      undefined,
+      (error) => {
+        console.error("Erro ao carregar a Terra:", error);
+      },
+    );
+  }
+
+  let temaCarregado = null;
+
+  function trocarModelo(tema) {
+    if (tema === temaCarregado) return;
+    temaCarregado = tema;
+    loadModel(tema);
+  }
+
+  document.addEventListener("mudatema", (event) => {
+    trocarModelo(event.detail.tema);
+  });
+
+  trocarModelo(
+    document.documentElement.getAttribute("data-tema") || "escuro",
   );
 
   function onResize() {

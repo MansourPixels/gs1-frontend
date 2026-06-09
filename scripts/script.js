@@ -1,6 +1,11 @@
+const rootStyles = getComputedStyle(document.documentElement);
+
 Starfield.setup({
-    starColor: "rgb(255, 255, 255)",
-    canvasColor: "rgb(5, 6, 13)",
+    starColor:
+      rootStyles.getPropertyValue("--star-color").trim() || "rgb(255, 255, 255)",
+    canvasColor:
+      rootStyles.getPropertyValue("--starfield-background").trim() ||
+      "rgb(5, 6, 13)",
     hueJitter: 0,
     trailLength: 0.1,
     baseSpeed: 2,

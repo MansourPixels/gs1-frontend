@@ -16,8 +16,8 @@ section#beneficios {
           margin-bottom: 1.25rem;
           border-radius: 999px;
   
-          background: #22d3ee0f;
-          border: 1px solid #22d3ee66;
+          background: var(--badge-background);
+          border: 1px solid var(--focus-border);
           color: var(--primary);
   
           font-family: var(--font-serif);

@@ -29,7 +29,7 @@ section#quiz {
       border-radius: 12px;
 
       border: 1px solid var(--border);
-      background: #05060d8f;
+      background: var(--input-background);
       color: var(--text-title);
 
       font-family: inherit;
@@ -37,7 +37,7 @@ section#quiz {
 
       &:focus {
         outline: none;
-        border-color: #22d3ee66;
+        border-color: var(--focus-border);
       }
 
       &:user-invalid {
@@ -81,7 +81,7 @@ section#quiz {
         border-radius: 12px;
 
         border: 1px solid var(--border);
-        background: #05060d8f;
+        background: var(--input-background);
         color: var(--text-title);
 
         text-align: left;
@@ -90,7 +90,7 @@ section#quiz {
         transition: all 0.2s ease-in-out;
 
         &:hover {
-          border-color: #22d3ee66;
+          border-color: var(--focus-border);
 
           transform: translateY(-2px);
         }
@@ -129,7 +129,7 @@ section#quiz {
 
       border: none;
       background: linear-gradient(100deg, var(--primary), var(--secondary));
-      color: var(--background);
+      color: var(--cta-text-on-primary);
 
       font-family: var(--font-serif);
       font-weight: 700;

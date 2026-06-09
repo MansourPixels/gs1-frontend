@@ -3,23 +3,6 @@
 
   --font-sans: "Inter", sans-serif;
   --font-serif: "Space Grotesk", serif;
-
-  --background: #05060d;
-  --card-background: #101426b8;
-  --border: #788cdc29;
-  --primary: #22d3ee;
-  --secondary: #4f7dff;
-  --tertiary: #a855f7;
-  --text-title: #e8ecff;
-  --text-body: #6b739a;
-  --text-nav: #9aa3c7;
-
-  --body-background:
-    radial-gradient(1100px 700px at 78% 8%, #4f7dff29, transparent 60%),
-    radial-gradient(900px 600px at 12% 88%, #a855f721, transparent 60%),
-    radial-gradient(700px 500px at 50% 50%, #22d3ee0f, transparent 70%),
-    transparent;
-  --navigation-background: linear-gradient(180deg, #05060dd9, #05060d33);
 }
 
 * {
@@ -148,16 +131,16 @@ body > header {
 
       &.nav-cta {
         padding: 0.75rem 1.5rem;
-        border: 1px solid #78a0ff59;
+        border: 1px solid var(--nav-cta-border);
         border-radius: 999px;
 
         color: var(--text-title);
-        background: #4f7dff1f;
+        background: var(--nav-cta-background);
 
         transition: background-color 0.2s ease-in-out;
 
         &:hover {
-          background-color: #4f7dff40;
+          background-color: var(--nav-cta-hover);
           text-decoration: none;
         }
       }
@@ -167,6 +150,12 @@ body > header {
         text-decoration: underline;
       }
     }
+  }
+
+  .header-direita {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
   }
 
   button.menu-toggle {
@@ -247,7 +236,7 @@ body > footer {
 
       padding: 1.5rem;
 
-      background: #101426b8;
+      background: var(--footer-card-background);
       color: var(--text-title);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -289,6 +278,10 @@ body > footer {
   body > header {
     padding: 0 1rem;
 
+    .header-direita {
+      gap: 0.75rem;
+    }
+
     nav {
       position: absolute;
       left: 0;
@@ -313,7 +306,7 @@ body > footer {
       }
     }
 
-    button.menu-toggle:focus ~ nav,
+    .header-direita:has(button.menu-toggle:focus) nav,
     nav a:active {
       opacity: 1;
       pointer-events: auto;

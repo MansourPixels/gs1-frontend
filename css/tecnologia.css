@@ -52,7 +52,7 @@ section#tecnologia {
         }
 
         &.ativo {
-          border-color: #22d3ee3f;
+          border-color: var(--active-border);
           transform: scale(1.02);
         }
 

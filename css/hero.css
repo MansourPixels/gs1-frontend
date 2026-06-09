@@ -75,7 +75,7 @@ section#hero {
 
     .cta-hero-primario {
       border: none;
-      color: var(--background);
+      color: var(--cta-text-on-primary);
       background: linear-gradient(100deg, var(--primary), var(--secondary));
       box-shadow: 0 8px 30px rgba(79, 125, 255, 0.35);
     }
@@ -83,7 +83,7 @@ section#hero {
     .cta-hero-secundario {
       border: 1px solid var(--border);
       color: var(--text-title);
-      background: #ffffff18;
+      background: var(--cta-secondary-background);
       backdrop-filter: blur(8px);
     }
   }
@@ -111,7 +111,7 @@ section#satelite {
     position: absolute;
     inset: 0;
 
-    background: radial-gradient(circle, #22d3ee5b 0%, rgba(0, 0, 0, 0) 35%);
+    background: radial-gradient(circle, var(--glow-color) 0%, rgba(0, 0, 0, 0) 35%);
     transform: scaleX(1.2);
   }
 }
@@ -132,7 +132,7 @@ section#satelite {
     position: absolute;
     inset: 0;
 
-    background: rgba(5, 6, 13, 0.55);
+    background: var(--overlay-background);
     backdrop-filter: blur(6px);
     opacity: 0;
 
@@ -185,7 +185,7 @@ section#satelite {
     border-radius: 999px;
 
     border: 1px solid var(--border);
-    background: rgba(5, 6, 13, 0.75);
+    background: var(--overlay-button);
     color: var(--text-title);
 
     cursor: pointer;
