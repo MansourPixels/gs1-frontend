@@ -1,0 +1,26 @@
+section#objetivos {
+    .grid-recursos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+  
+    .card {
+      svg {
+        width: 2rem;
+        height: 2rem;
+        color: var(--primary);
+      }
+  
+      h4 {
+        padding-top: 1.25rem;
+        padding-bottom: 0.5rem;
+      }
+  
+      p {
+        font-size: 0.875rem;
+      }
+    }
+  }
+  
