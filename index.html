@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./css/publico-alvo.css" />
     <link rel="stylesheet" href="./css/beneficios.css" />
     <link rel="stylesheet" href="./css/aplicacao.css" />
+    <link rel="stylesheet" href="./css/quiz.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +41,7 @@
     <script src="./scripts/tecnologia.js" defer></script>
     <script type="module" src="./scripts/satelite.js" defer></script>
     <script type="module" src="./scripts/publico-alvo.js" defer></script>
+    <script src="./scripts/quiz.js" defer></script>
   </head>
   <body>
     <header>
@@ -392,8 +394,53 @@
         </div>
       </section>
       <section id="quiz">
-        <h2>Quiz</h2>
+        <div class="conteudo">
+          <h2>Quiz</h2>
+          <h3>Teste seu conhecimento sobre segurança quântica</h3>
+          <p>
+            Responda 10 perguntas sobre satélites quânticos, QKD, PQC e riscos
+            para bancos e governos.
+          </p>
+
+          <div class="card-quiz" aria-live="polite">
+            <form id="formulario-quiz" class="formulario-quiz">
+              <h4>Antes de começar</h4>
+              <p>Informe seu nome para iniciar o quiz.</p>
+              <label for="quiz-nome">Nome</label>
+              <input
+                type="text"
+                id="quiz-nome"
+                name="nome"
+                required
+                minlength="2"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="Seu nome"
+              />
+              <button type="submit" class="quiz-proximo">Iniciar quiz</button>
+            </form>
+
+            <div id="quiz-jogo" class="quiz-jogo" hidden>
+              <div class="quiz-progresso">
+                <span id="quiz-contador">Pergunta 1 de 10</span>
+                <span id="quiz-pontuacao">0 acertos</span>
+              </div>
+              <h4 id="quiz-pergunta">Carregando pergunta...</h4>
+              <div id="quiz-opcoes" class="quiz-opcoes"></div>
+              <p id="quiz-retorno" class="quiz-retorno"></p>
+              <button
+                id="quiz-proximo"
+                type="button"
+                class="quiz-proximo"
+                disabled
+              >
+                Próxima pergunta
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
+      <div class="fundo"></div>
     </main>
     <footer>
       <div class="marca">
