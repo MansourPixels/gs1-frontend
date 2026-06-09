@@ -6,7 +6,7 @@
     <title>Vaultum · Segurança Quântica via Satélite</title>
 
     <link rel="stylesheet" href="./css/styles.css" />
-    <script src="./scripts/script.js" defer></script>
+    <link rel="stylesheet" href="./css/hero.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,10 +19,25 @@
       src="https://kit.fontawesome.com/6d19d7212a.js"
       crossorigin="anonymous"
     ></script>
+
+    <script src="./assets/libs/starfield.js" defer></script>
+    <script type="importmap" defer>
+      {
+        "imports": {
+          "three": "./assets/libs/threejs/three.module.js",
+          "three/addons/": "./assets/libs/threejs/addons/"
+        }
+      }
+    </script>
+
+    <script type="module" src="./scripts/satelite.js" defer></script>
+    <script src="./scripts/script.js" defer></script>
   </head>
   <body>
     <header>
-      <img src="" alt="Vaultum" />
+      <a href="#hero">
+        <img src="./assets/images/logo.png" alt="Vaultum" />
+      </a>
       <button class="menu-toggle">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -37,10 +52,33 @@
         <a href="#quiz" class="nav-cta">Quiz</a>
       </nav>
     </header>
-    <main>
+    <main class="campo-estrelas">
       <section id="hero">
-        <h1>Hero</h1>
+        <div class="conteudo">
+          <h1>
+            Criptografia de ponta protegida por <span>satélites quânticos</span>
+          </h1>
+          <p>
+            Uma infraestrutura de comunicação inquebrável para bancos e
+            governos, usando distribuição quântica de chaves via satélite, onde
+            a física detecta qualquer tentativa de espionagem.
+          </p>
+          <div class="acoes-hero">
+            <a href="#problema" class="cta-hero cta-hero-primario">
+              Conheça a solução
+            </a>
+            <button
+              type="button"
+              class="cta-hero cta-hero-secundario"
+              id="abrir-video-pitch"
+            >
+              <i class="fa-solid fa-play"></i>
+              Ver vídeo pitch
+            </button>
+          </div>
+        </div>
       </section>
+      <section id="satelite" class="campo-estrelas-origem"></section>
       <section id="problema">
         <h2>Problema</h2>
       </section>
@@ -64,31 +102,42 @@
       </section>
     </main>
     <footer>
-      <div class="brand">
-        <img src="" alt="Vaultum" />
+      <div class="marca">
+        <img src="./assets/images/logo.png" alt="Vaultum" />
         <span>Satélites Quânticos para Segurança Bancária e Governamental</span>
       </div>
-      <div class="content">
+      <div class="conteudo">
         <h3>Integrantes do grupo</h3>
 
         <ul>
           <li>
+            <img
+              src="https://github.com/allexbrandao07.png"
+              alt="Állex Brandão"
+            />
             <strong>Állex Brandão</strong>
             <span>RM571383</span>
           </li>
           <li>
+            <img src="https://github.com/Abreu-Enzo.png" alt="Enzo Abreu" />
             <strong>Enzo Abreu</strong>
             <span>RM572995</span>
           </li>
           <li>
+            <img src="https://github.com/ericknathan.png" alt="Erick Nathan" />
             <strong>Erick Nathan</strong>
             <span>RM573635</span>
           </li>
           <li>
+            <img
+              src="https://github.com/Henrique-CBueno.png"
+              alt="Henrique Bueno"
+            />
             <strong>Henrique Bueno</strong>
             <span>RM570591</span>
           </li>
           <li>
+            <img src="https://github.com/MuriloVasc.png" alt="Murilo Gomes" />
             <strong>Murilo Gomes</strong>
             <span>RM570941</span>
           </li>
@@ -100,5 +149,27 @@
         Connect da FIAP
       </span>
     </footer>
+
+    <div id="modal-video-pitch" class="modal-video" hidden>
+      <div class="background btn-fechar"></div>
+      <div class="modal-conteudo">
+        <button
+          type="button"
+          class="fechar btn-fechar"
+          aria-label="Fechar vídeo"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2>Pitch da solução Vaultum</h2>
+        <div class="embed">
+          <iframe
+            id="iframe-video-pitch"
+            title="Pitch da solução Vaultum"
+            allow="autoplay; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
