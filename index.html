@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="stylesheet" href="./css/hero.css" />
     <link rel="stylesheet" href="./css/problema.css" />
+    <link rel="stylesheet" href="./css/tecnologia.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,6 +34,7 @@
 
     <script type="module" src="./scripts/satelite.js" defer></script>
     <script src="./scripts/script.js" defer></script>
+    <script src="./scripts/tecnologia.js" defer></script>
   </head>
   <body>
     <header>
@@ -146,7 +148,58 @@
         </div>
       </section>
       <section id="tecnologia">
-        <h2>Tecnologia</h2>
+        <div class="conteudo">
+          <h2>02. Tecnologia</h2>
+          <h3>Como a física substitui a matemática vulnerável</h3>
+          <p>
+            O satélite não substitui a rede bancária: ele cria uma camada de
+            confiança para trocar chaves criptográficas com detecção física de
+            espionagem. Em vez de depender apenas de matemática vulnerável a
+            Shor, usamos propriedades físicas dos fótons.
+          </p>
+
+          <div class="grid-explicacao">
+            <div class="etapas">
+              <button class="etapa ativo">
+                <h4>01. Emissão de Fótons</h4>
+                <p>
+                  O satélite em órbita baixa (LEO) transmite fótons preparados
+                  em estados quânticos para estações ópticas em solo, gerando
+                  material bruto para chaves criptográficas.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>02. Detecção de Espionagem</h4>
+                <p>
+                  Qualquer tentativa de interceptação altera os estados
+                  quânticos dos fótons, elevando a taxa de erro. Se o limite for
+                  ultrapassado, a chave é descartada automaticamente.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>03. Pós-processamento Quântico</h4>
+                <p>
+                  Correção de erros e amplificação de privacidade eliminam
+                  qualquer informação potencialmente vazada, produzindo uma
+                  chave secreta compartilhada de alta integridade.
+                </p>
+              </button>
+              <button class="etapa">
+                <h4>04. Camada Híbrida PQC + HSM</h4>
+                <p>
+                  Criptografia pós-quântica (NIST FIPS 203/204/205) protege
+                  autenticação e fallback. HSMs gerenciam e rotacionam chaves
+                  mestras com segurança física.
+                </p>
+              </button>
+            </div>
+            <img
+              src="/assets/images/etapas/0.png"
+              alt="Representação ABC"
+              id="imagem-tecnologia"
+            />
+          </div>
+        </div>
       </section>
       <section id="objetivos">
         <h2>Objetivos</h2>
